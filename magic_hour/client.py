@@ -17,7 +17,7 @@ class MagicHourClient:
             raise MagicHourAPIError("Magic Hour API key is required")
         self._client = httpx.Client(
             base_url="https://api.magichour.ai",
-            headers={"Authorization": f"Bearer {api_key}"},
+            headers={"Authorization": f"Bearer {api_key}", "X-MagicHour-Source": "dify"},
             timeout=60,
         )
 
