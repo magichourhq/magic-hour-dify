@@ -25,7 +25,15 @@ Image and video generation consumes Magic Hour credits. The plugin validates cre
 
 The plugin needs outbound HTTPS access to `api.magichour.ai` and `videos.magichour.ai`. **Animate image** uploads the Dify image to a signed URL on `videos.magichour.ai`, and completed images and videos are served from there too. No proxy or other host is needed.
 
-On self-hosted Dify, **Animate image** reads the uploaded image through Dify's file URL, so set `FILES_URL` in Dify's `.env` to an address the plugin daemon can reach, such as `http://api:5001` in the Docker Compose setup. Without it the tool fails with "Invalid file URL".
+On self-hosted Dify, **Animate image** reads the signed Dify file URL for the
+uploaded image. Set `FILES_URL` to an address both the browser and the plugin
+daemon can reach. The browser also uses it for previews and downloads.
+
+On Dify versions that support `INTERNAL_FILES_URL`, use that setting for
+transfers Dify routes inside Docker, for example `http://api:5001`. See
+[Dify's file URL settings](https://docs.dify.ai/en/self-host/deploy/configuration/environments).
+If the plugin daemon cannot reach the signed file URL it receives,
+**Animate image** can report "Invalid file URL".
 
 ## Develop and package
 
